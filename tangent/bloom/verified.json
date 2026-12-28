@@ -1,0 +1,31 @@
+{
+  "frame_range": [
+    0,
+    335
+  ],
+  "fps": 24,
+  "gate": [
+    1920,
+    810
+  ],
+  "shutter": 0.3100000023841858,
+  "highlight": 228,
+  "action_count": 870,
+  "objects": 939,
+  "camera": "Cooke • gate",
+  "insert": "Insert",
+  "packed_images": [
+    "asphalt_01_diff_2k.jpg",
+    "asphalt_01_rough_2k.jpg",
+    "asphalt_track_diff_2k.jpg",
+    "cliff_side_diff_2k.jpg",
+    "cliff_side_disp_2k.jpg",
+    "industrial_sunset_puresky_2k.hdr",
+    "Race number · enamel stencil",
+    "seaside_rock_diff_2k.jpg"
+  ],
+  "max_position_error_m": 3.932099938981686e-06,
+  "wheel_pose_checks": 4032,
+  "all_steps_forward": true,
+  "botanical_instances": 25703
+}

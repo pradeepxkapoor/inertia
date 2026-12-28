@@ -1,0 +1,8 @@
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+scipy==1.18.1
+pyloudnorm==0.2.0
+soundfile==0.14.0
+imageio-ffmpeg==0.8.2
+numba==0.68.1
+Pillow==13.0.0

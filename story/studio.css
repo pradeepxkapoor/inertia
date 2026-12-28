@@ -1,0 +1,51 @@
+@font-face{font-family:Archivo;src:url(../deliverables/type/Archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+:root{--ivory:#f2eee3;--ink:#131412;--coal:#101215;--verm:#ed422a;--fire:#ff6045;--sky:#8fcdfc;--blue:#005799;--sand:#ffc474;--rule:#0003}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#363636}
+body{font-family:Archivo,Arial,sans-serif;font-weight:495;font-size:29px;font-optical-sizing:none;line-height:1.16}
+#book{width:720px;margin:auto}
+section{display:block;position:relative;width:720px;height:1440px;overflow:hidden;isolation:isolate;background:var(--base);color:var(--fg);--base:var(--ivory);--fg:var(--ink);--accent:#c7341e;--muted:#5d594f;--rule:#211b1744}
+section+section{margin-top:14px}
+section.night{--base:#0d0f10;--fg:var(--ivory);--accent:var(--fire);--muted:#c3c3ba;--rule:#f5f3ea55}
+section.racing{--base:#073872;--fg:#fffaf0;--accent:#ffbf6a;--muted:#daebfa;--rule:#fff7}
+section.azure{--base:#e8f2f1;--accent:#005c88;--fg:#10262f;--muted:#3c5d67;--rule:#223f5244}
+section.terracotta{--base:#972c1c;--fg:#fff7e7;--accent:#ffc77c;--muted:#ffe4cd;--rule:#fffb}
+section>*{position:absolute}
+header,footer{left:38px;right:38px;display:flex;align-items:center;justify-content:space-between;font-stretch:108%;font-size:17px;letter-spacing:.076em;font-weight:690;text-transform:uppercase;z-index:2}
+header{top:28px;height:44px;border-bottom:1.5px solid var(--rule);padding-bottom:17px}
+header .brand{display:flex;gap:12px;align-items:center;font-size:22px;font-stretch:112%;font-weight:900;letter-spacing:-.028em}
+.brand b{transform:skewX(-12deg)}
+.mark{display:inline-block;height:17px;width:28px;transform:skewX(-24deg);background:repeating-linear-gradient(to right,var(--accent) 0 7px,transparent 7px 10px);margin:0 2px 0 4px}
+header .index{font-variant-numeric:tabular-nums}
+header i{font-style:normal;color:var(--accent);padding:0 7px}
+footer{bottom:26px;border-top:1.5px solid var(--rule);padding-top:16px;height:47px;gap:14px}
+footer .rail{display:flex;gap:4px;align-items:center;margin-right:4px;transform:skew(-21deg)}
+footer .rail i{height:16px;width:8px;background:var(--rule)}
+footer .rail i.on{background:var(--accent)}
+footer .tool{font-size:17px;font-weight:660;letter-spacing:.04em}
+.text{left:38px;width:644px;letter-spacing:-.021em}
+.text span{display:block;white-space:nowrap;width:max-content;transform-origin:left center}
+.h{font-size:77px;line-height:.945;font-weight:845;letter-spacing:-.048em;word-spacing:.035em;font-stretch:97%}
+.h em,.lead em,.copy em{color:var(--accent);font-style:normal}
+.display{font-weight:900;letter-spacing:-.063em;line-height:.94;font-stretch:112%}
+.heavy{font-weight:830;line-height:1.02;letter-spacing:-.044em}
+.lead{font-size:32px;font-weight:520;line-height:1.15;letter-spacing:-.03em}
+.copy{font-size:29px;font-weight:500;line-height:1.19;letter-spacing:-.019em}
+.copy b,.lead b{font-weight:785}
+.label{font-size:19px;line-height:1.1;font-weight:745;font-stretch:105%;letter-spacing:.067em;text-transform:uppercase}
+.caption{font-size:24px;font-weight:590;line-height:1.15;letter-spacing:-.016em}
+.num{font-weight:840;letter-spacing:-.073em;line-height:.91;font-stretch:93%;font-variant-numeric:lining-nums}
+.picture{overflow:hidden;background:#0b0c0e;isolation:isolate}
+.picture img{width:100%;height:100%;object-fit:cover;display:block}
+.picture img.loc{width:auto;height:auto;max-width:none;position:absolute}
+svg{display:block;overflow:visible}
+.line{height:1px;background:var(--rule)}
+.captionTag{position:absolute;display:flex;align-items:center;gap:8px;top:0;left:0}
+.idtag{background:var(--base);color:var(--fg);padding:10px 15px 9px 13px;font-weight:750;font-size:18px;line-height:1;letter-spacing:.06em;text-transform:uppercase;font-stretch:108%}
+.dash{font-feature-settings:'tnum'}
+.access{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media print{
+ @page{size:720px 1440px;margin:0}
+ section+section{margin-top:0}
+ section{break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

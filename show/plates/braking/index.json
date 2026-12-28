@@ -1,0 +1,114 @@
+{
+  "11": {
+    "plate": "11.png",
+    "original": "braking/test/drums/0031.png",
+    "w": 1008,
+    "h": 426,
+    "sha256": "d8be307649253cf999d9835eea183164734fea6cfbc6cbb0f3682d7a33cbffa3"
+  },
+  "12": {
+    "plate": "12.png",
+    "original": "braking/test/drums/0036.png",
+    "w": 1008,
+    "h": 426,
+    "sha256": "d8ed97b755ba5c2f450e20bf07f961b4868b53fc63d1a66405a4c67389f3c3e8"
+  },
+  "13": {
+    "plate": "13.png",
+    "original": "braking/test/frame/0031.png",
+    "w": 1104,
+    "h": 466,
+    "sha256": "1ba609e82c36dc9f60fd58f283004529197cb5e4a9d43f32636fb3a815772915"
+  },
+  "14": {
+    "plate": "14.png",
+    "original": "braking/test/frame/0036.png",
+    "w": 1104,
+    "h": 466,
+    "sha256": "e3547884c6d2722a37828c619b51d8372957144c6f93d6a3a1b9c4cce2121bd1"
+  },
+  "15": {
+    "plate": "15.png",
+    "original": "braking/test/chassis/0415.png",
+    "w": 1120,
+    "h": 472,
+    "sha256": "bc7fd277d465f70e9797940e5955408551b36756318ec5670202870d23af92f3"
+  },
+  "16": {
+    "plate": "16.png",
+    "original": "braking/test/water/0031.png",
+    "w": 1184,
+    "h": 500,
+    "sha256": "5975c51286d5e937186c3e9e85b73d5cb13ca90723d20a72c2f4f926d034b723"
+  },
+  "17": {
+    "plate": "17.png",
+    "original": "braking/test/water/0036.png",
+    "w": 1184,
+    "h": 500,
+    "sha256": "3a512d4a223776aa8c7edb299d03448e18f11e04617b35b7e8311c96721898ea"
+  },
+  "18": {
+    "plate": "18.png",
+    "original": "braking/test/cuts/0415.png",
+    "w": 1144,
+    "h": 482,
+    "sha256": "813dba1794f9fc048d0c270beeaf60da1bb3070401c1807397839e8e961aadaa"
+  },
+  "19": {
+    "plate": "19.png",
+    "original": "braking/test/clips/0415.png",
+    "w": 1152,
+    "h": 486,
+    "sha256": "b5def7433cbed58c39538976021a505a36cada3b85ef0eb87d5ddd3b4f984aa1"
+  },
+  "20": {
+    "plate": "20.png",
+    "original": "braking/test/rough1/proof/0275.png",
+    "w": 1008,
+    "h": 426,
+    "sha256": "cd8d7bdb8d68df72318d285e1d3462aa743f1349b2878408a52ae14583810ec2"
+  },
+  "21": {
+    "plate": "21.png",
+    "original": "braking/test/rough2/proof/0027.png",
+    "w": 1272,
+    "h": 536,
+    "sha256": "f2d9a1b950f0c49762ef5bc4ee98c9257923e643761690826385040e99a9094e"
+  },
+  "22": {
+    "plate": "22.png",
+    "original": "braking/test/rough3/proof/0284.png",
+    "w": 1032,
+    "h": 436,
+    "sha256": "aecd95981022e2b2e869debb7816789292d104e0dc46e0e4d40aff0ca93104b6"
+  },
+  "23": {
+    "plate": "23.png",
+    "original": "braking/test/rough4/proof/0027.png",
+    "w": 1280,
+    "h": 540,
+    "sha256": "6bea7b046cd55e5df60f18f072ee6e3f4a9ba3aa84605b2f683b9515c1401a91"
+  },
+  "24": {
+    "plate": "24.png",
+    "original": "braking/test/rough4/proof/0285.png",
+    "w": 1280,
+    "h": 540,
+    "sha256": "6cfc87d6fe01ba1ec668f1122a0b8f8d7a9586fc0980cd8ad088908e39c25bab"
+  },
+  "26": {
+    "plate": "26.png",
+    "original": "braking/test/rough5/proof/0322.png",
+    "w": 1360,
+    "h": 574,
+    "sha256": "67d01df52f816f01cf55e8dd2485d1df181ebf99c292e394fbd7c067391e863a"
+  },
+  "27": {
+    "plate": "27.png",
+    "original": "braking/test/rough6/proof/0322.png",
+    "w": 1568,
+    "h": 662,
+    "sha256": "f9b5accf2d3838fcfc379e2b04dfa32b88fb5ab38f5ed59423cdb76beabdb265"
+  }
+}

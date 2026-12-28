@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9e5da">
+  <meta name="description" content="How two vintage racers came apart at speed. Fourteen illustrated pages from the making of INERTIA.">
+  <title>INERTIA · The production notebook</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="pages.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header>
+    <a href="#01-inertia" class="brand" aria-label="INERTIA, first page"><i aria-hidden="true"></i>INERTIA</a>
+    <span class="edition">Production notebook</span>
+    <button id="contents" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>All pages</button>
+  </header>
+  <noscript><p>Open <a href="story/01-inertia.jpg">the first page</a> or browse the numbered images in the story folder.</p></noscript>
+  <main>
+    <section class="copy" aria-label="Viewing notes">
+      <div aria-live="polite" aria-atomic="true">
+        <p class="kicker"><span id="number">01</span> <span class="slash">/</span> 14 &nbsp; <span id="title">The film</span></p>
+        <h1 id="headline">How we made INERTIA</h1>
+        <p id="note"></p>
+      </div>
+      <div class="tools"><button id="transcript" aria-haspopup="dialog">Read text</button><a id="save" download href="story/01-inertia.jpg">Save JPG <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <div class="frame">
+      <button id="zoom" aria-label="Enlarge this page" aria-haspopup="dialog">
+        <img id="print" src="story/01-inertia.jpg" alt="Two vintage cars come apart at speed." width="1440" height="2880">
+      </button>
+    </div>
+    <nav aria-label="Page controls">
+      <button id="prev" aria-label="Previous page" aria-keyshortcuts="ArrowLeft">
+        <svg viewBox="0 0 30 16" width="30" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M29 8H2l7-7M2 8l7 7"/></svg>
+      </button>
+      <div class="track" id="progress" aria-hidden="true"></div>
+      <button id="next" aria-label="Next page" aria-keyshortcuts="ArrowRight">
+        <svg viewBox="0 0 30 16" width="30" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h27l-7-7m7 7-7 7"/></svg>
+      </button>
+    </nav>
+  </main>
+  <dialog id="overlay" aria-labelledby="modal-title">
+    <div class="heading"><h2 id="modal-title"></h2><button id="close" autofocus>Close <span aria-hidden="true">×</span></button></div>
+    <div id="inner"></div>
+  </dialog>
+</body>
+</html>

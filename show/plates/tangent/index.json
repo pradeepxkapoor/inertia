@@ -1,0 +1,114 @@
+{
+  "2": {
+    "plate": "02.png",
+    "original": "tangent/shell/0002.png",
+    "w": 1280,
+    "h": 540,
+    "sha256": "8f17e53bfa07d9ca886f2ca82d644397a7a9e27bc59361932240278f2d711471"
+  },
+  "3": {
+    "plate": "03.png",
+    "original": "tangent/cabin/0002.png",
+    "w": 1280,
+    "h": 540,
+    "sha256": "742d43422c0b1a819f12d050ec13982c62cd1bc6bde403954ea15992610c20da"
+  },
+  "5": {
+    "plate": "05.png",
+    "original": "tangent/axle/0002.png",
+    "w": 1440,
+    "h": 608,
+    "sha256": "9ac4e46fe734e39a2877ab351845e40b251cadaf9efa03537c72ae2af32650ba"
+  },
+  "7": {
+    "plate": "07.png",
+    "original": "tangent/machine/0004.png",
+    "w": 1280,
+    "h": 540,
+    "sha256": "bc5634df0b72e722917006edffffb99ef5c8e5749254507d183d1490cf2fbeae"
+  },
+  "9": {
+    "plate": "09.png",
+    "original": "tangent/wet/0004.png",
+    "w": 1264,
+    "h": 534,
+    "sha256": "1f9fa8561eaca8437361acbdd88d82d15f8e5093bb7c20fef93230b2250066f3"
+  },
+  "11": {
+    "plate": "11.png",
+    "original": "tangent/flight/0227.png",
+    "w": 896,
+    "h": 378,
+    "sha256": "337556807bb12ce9c1799b8ae892b5a3f102a6a1495ef78c93cc0a087964047f"
+  },
+  "12": {
+    "plate": "12.png",
+    "original": "tangent/flight/0319.png",
+    "w": 896,
+    "h": 378,
+    "sha256": "7f94abd5c269529990a7d9e352e5c3b63ceb8c849ab4f995b8f3b2d9b2f34e06"
+  },
+  "14": {
+    "plate": "14.png",
+    "original": "tangent/flight/0468.png",
+    "w": 896,
+    "h": 378,
+    "sha256": "b805814bc6c00e735a0670ddfd6af4f5b36e1cd19508aabe2f7711c5bdd0f722"
+  },
+  "15": {
+    "plate": "15.png",
+    "original": "tangent/free/0227.png",
+    "w": 872,
+    "h": 368,
+    "sha256": "519b7f61cdb12d3a09f8759e42c7ea4fb669ced5bf29ec86588c67a0c00ac804"
+  },
+  "16": {
+    "plate": "16.png",
+    "original": "tangent/free/0308.png",
+    "w": 872,
+    "h": 368,
+    "sha256": "897e413c2bebe214a7e57385cef58a44bbc5c6ec409740c7adcb64ebabae3c05"
+  },
+  "17": {
+    "plate": "17.png",
+    "original": "tangent/free/0468.png",
+    "w": 872,
+    "h": 368,
+    "sha256": "99214a84909e58e61a0143cc0595810828b1cc934210323e8096d655cabe12ef"
+  },
+  "18": {
+    "plate": "18.png",
+    "original": "tangent/road/0468.png",
+    "w": 1096,
+    "h": 462,
+    "sha256": "2b96d64934b0c0d0abf2c0ab49151a19dc6356e1e9fc33438eb32f9918f76433"
+  },
+  "19": {
+    "plate": "19.png",
+    "original": "tangent/curve/0468.png",
+    "w": 992,
+    "h": 418,
+    "sha256": "16b47f8f5e1f095c6ce292457ebbaf16c4f88048422db7e64c4f6e4ef534a083"
+  },
+  "21": {
+    "plate": "21.png",
+    "original": "tangent/seed/0468.png",
+    "w": 1280,
+    "h": 540,
+    "sha256": "1b543821453abf764ead60f7bac00d56942fe8bd1317178de5866517e0ee5f89"
+  },
+  "23": {
+    "plate": "23.png",
+    "original": "tangent/test_edge/before/0544.jpg",
+    "w": 1536,
+    "h": 648,
+    "sha256": "1bd10bdf224b2b9ab125699b60b4b5c064171b570ec04b6de21d485971040ebd"
+  },
+  "24": {
+    "plate": "24.png",
+    "original": "tangent/test_edge/air/0544.jpg",
+    "w": 1536,
+    "h": 648,
+    "sha256": "c98a8a4a6ca41899583865dcd4c1893f9de22a95ff23fbf5e5fbe112c135a9fa"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "with_environment": {
+    "mesh_objects": 566,
+    "mesh_sources": 196,
+    "unique_vertices": 1586229,
+    "visible_faces": 1315154
+  },
+  "car_and_loose_parts": {
+    "mesh_objects": 558,
+    "mesh_sources": 188,
+    "unique_vertices": 614192,
+    "visible_faces": 765183
+  },
+  "fasteners_in_release": 348,
+  "release_assemblies": 58,
+  "total_scene_objects": 586,
+  "escarpment": {
+    "first_frame": 468,
+    "shutter_positions_checked": 1728,
+    "matched_deck_points": 46332,
+    "matched_rim_stations": 702,
+    "faces_in_final_view": 1468838
+  },
+  "maximum_pin_alignment_error_mm": 8.024520884654676e-05,
+  "stroke_mm": [
+    99.99999776482582,
+    99.99999776482582,
+    99.99999776482582,
+    99.99999776482582,
+    99.99999776482582,
+    99.99999776482582,
+    99.99999776482582,
+    99.99999776482582
+  ],
+  "displacement_cc": 2261.946710584651,
+  "final_coast_revolutions": 1.0,
+  "coast_frame_indices": [
+    242.0,
+    412.0
+  ],
+  "minimum_sampled_lobe_gap_mm_excluding_sealing_lands": 0.17542445344785731,
+  "random_access_frames_checked": [
+    -0.12,
+    0,
+    71.11,
+    72,
+    120,
+    159.55,
+    227,
+    228,
+    253.44,
+    274.265,
+    319,
+    320.1,
+    411.57,
+    467,
+    468,
+    575.0,
+    575.13
+  ],
+  "principal_centres_outside_last_two_shots": [],
+  "centre_excursions": 0,
+  "minimum_fastener_z_mm": 233.70380699634552,
+  "any_fastener_below_zero_reference_plane": []
+}

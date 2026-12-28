@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>INERTIA — The film programme</title>
+<style>
+@font-face{font-family:Archivo;src:url(type/Archivo.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{--ink:#f3eee2;--pale:#b6b6af;--gold:#f79651;--slate:#151518;--rule:#363638;--coal:#080809}
+*{box-sizing:border-box}
+html{background:var(--coal);color:var(--ink);font:16px/1.38 Archivo,system-ui,sans-serif;scroll-behavior:smooth}
+body,h1,h2,h3,p,figure{margin:0}
+body:has(dialog[open]){overflow:hidden}
+a,button{color:inherit;font:inherit;touch-action:manipulation;cursor:pointer;text-decoration:none}
+button{border:none;background:transparent;padding:0}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+svg{width:1.25em;height:1.25em;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
+.icons{display:none}
+.container{margin:auto;width:min(91%,1792px)}
+.meta{font-size:12px;font-weight:570;letter-spacing:.132em;font-variation-settings:'wdth' 106;text-transform:uppercase}
+.line{display:flex;align-items:center;gap:.82em}
+.between{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+a:hover,header button:hover,dialog button:hover{color:var(--gold)}
+header{background:#020203;border-bottom:1px solid #242425}
+header .container{min-height:70px}
+.brand{font-size:15px;font-variation-settings:'wdth' 125;font-weight:840;font-style:normal;letter-spacing:-.02em}
+.badge{width:2.3em;height:1.8em;color:var(--gold);stroke:none;fill:currentColor}
+nav{display:flex;align-items:center;gap:clamp(24px,3.6vw,68px)}
+nav a,nav button{padding:.8em 0}
+nav .line{gap:6px}
+.mast{background:#020203;overflow:hidden}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(33px,3.15vw,62px) 0}
+h1{font-size:min(7.4vw,144px);line-height:.82;font-variation-settings:'wdth' 125;font-weight:889;letter-spacing:-.038em;transform:skewX(-11deg);padding-right:.12em}
+.titles{margin:1.12em 0 0 .17em;font-size:clamp(10px,.87vw,18px);letter-spacing:.24em;color:#dad6cb;font-weight:560}
+.titles b{font-weight:420;color:var(--gold);margin:0 1em}
+.cover{width:min(100%,1960px,calc((100svh - 206px) * 64 / 27));min-width:min(77vw,1750px);margin:auto;aspect-ratio:64/27;display:block;position:relative;background:#020203}
+.cover img{object-fit:contain;width:100%;height:100%}
+.main-actions{display:flex;align-items:center;gap:clamp(19px,2.3vw,42px)}
+.main-actions button{padding:1.11em 1.53em;display:flex;align-items:center;gap:1em;font-size:15px;font-weight:630;letter-spacing:-.01em}
+.main-actions .play{background:var(--ink);color:#100f0d;border-radius:3px}
+.main-actions .play:hover{background:var(--gold)}
+.play:hover{background:var(--gold)}
+.play svg,.round svg{fill:currentColor;stroke:none}
+.main-actions small{font-weight:520;font-variant-numeric:tabular-nums;opacity:.73}
+.main-actions .all{padding-inline:0}
+.all:hover,.text-link:hover{color:var(--gold)}
+.all svg{width:1.6em}
+.programme{padding:62px 0 0}
+.programme h2,.lab h2{font-size:clamp(30px,3.4vw,65px);letter-spacing:-.045em;font-weight:610;line-height:1.08}
+.section-head{padding:0 0 27px;align-items:baseline}
+.section-head span{color:var(--pale)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(19px,2.2vw,42px)}
+.entry{position:relative;min-width:0}
+.blue{--highlight:#7ebef0}
+.silver{--highlight:#ff6e59}
+.view{display:block;width:100%;text-align:left}
+.window{aspect-ratio:64/29;width:100%;position:relative;display:block;background:#111214;overflow:hidden}
+.window img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .75s cubic-bezier(.22,.63,.42,1)}
+.view:hover img,.view:focus-visible img{transform:scale(1.035)}
+.round{position:absolute;bottom:7%;left:3.6%;display:grid;place-items:center;border-radius:50%;width:clamp(44px,3.7vw,66px);aspect-ratio:1;background:#090a0c99;border:1px solid #f8f6ecb0;backdrop-filter:blur(8px)}
+.round svg{width:41%;margin-left:3%}
+.view:hover .round,.view:focus-visible .round{background:var(--ink);color:var(--coal)}
+.card-title{display:flex;align-items:baseline;gap:18px;margin-top:18px;line-height:1.15;font-size:clamp(22px,2.07vw,40px);font-weight:615;letter-spacing:-.035em}
+.index{font-variant-numeric:tabular-nums;font-size:.52em;letter-spacing:.055em;color:var(--highlight)}
+.duration{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.05em;color:var(--pale);font-weight:520;margin-left:auto}
+.entry p{font-size:clamp(15px,1.12vw,19px);max-width:43em;margin-top:12px;padding-right:3%;color:#b8b8b3;line-height:1.55}
+.links{padding:22px 0 14px;gap:20px;flex-wrap:wrap}
+.links a,.links button{font-size:14px;font-weight:520;display:flex;align-items:center;gap:.46em;padding:3px 0}
+.links :is(a,button):first-child{color:var(--highlight)}
+.links :is(a,button):hover{text-decoration:underline;text-underline-offset:.3em}
+.links svg{width:1em;height:1em}
+#craft{padding-top:56px}
+#craft .window{aspect-ratio:64/29}
+#craft img{object-position:50% 50%}
+.lab{background:#040405;margin-top:clamp(56px,6.7vw,127px);border-block:1px solid var(--rule)}
+.lab .container{padding:clamp(46px,4vw,74px) 0;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.lab img{width:100%;display:block;aspect-ratio:64/27;object-fit:cover}
+.lab h2{margin-top:18px}
+.lab .meta{color:var(--pale)}
+.lab .container+.container{border-top:1px solid var(--rule)}
+.lab .links{padding:0}
+.lab .studio .links a:first-child,.lab .studio .text-link{color:var(--gold)}
+.lab .study .text-link{font-size:16px}
+.lab .study .text-link svg{stroke-width:1.8}
+.lab .study .window{aspect-ratio:64/27}
+.lab .studio .links button{font-size:16px}
+.lab .studio .text-link svg{fill:currentColor;stroke:none}
+.studio .window{aspect-ratio:64/27}
+.edition{padding-bottom:clamp(39px,5vw,85px);border-bottom:1px solid var(--rule)}
+.plate{display:block;aspect-ratio:64/27;cursor:zoom-in;overflow:hidden;position:relative;background:#111214}
+.plate img{width:100%;height:100%;display:block;object-fit:contain}
+.plate-info{flex-wrap:wrap;gap:14px;margin-top:21px}
+.plate-info h3{font-size:clamp(20px,1.75vw,32px);letter-spacing:-.018em;font-weight:600}
+.plate-info p{font-size:15px;margin-top:4px;color:var(--pale)}
+.plate-info .links{padding:0}
+.plate-info a:first-child{color:var(--gold)}
+.pages{display:flex;gap:14px;align-items:center}
+.pages button{border:1px solid #6f6d68;color:var(--ink);height:42px;width:42px;display:grid;place-items:center;border-radius:50%}
+.pages button:hover{color:var(--coal);background:var(--ink)}
+.pages .counter{min-width:4.5em;text-align:center;font-size:14px;letter-spacing:.068em;font-weight:500;font-variant-numeric:tabular-nums}
+.edition .section-head{align-items:center}
+#thumbs{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin:24px auto 0}
+#thumbs button{border-bottom:3px solid transparent;padding-bottom:6px;opacity:.56}
+#thumbs button[aria-pressed=true]{border-color:var(--gold);opacity:1}
+#thumbs button:hover{opacity:1}
+#thumbs img{width:100%;display:block;aspect-ratio:64/27;object-fit:cover}
+#versions{flex-wrap:wrap;row-gap:0}
+.lab p{max-width:540px;margin:19px 0 24px;line-height:1.54;color:#bcbcb7;font-size:clamp(16px,1.25vw,20px)}
+.lab .text-link{font-weight:550;width:fit-content;color:var(--gold);gap:.55em}
+.lab .text-link:hover{text-decoration:underline}
+.foot{padding:30px 0 47px;flex-wrap:wrap;font-size:14px}
+.foot>span{color:#94948e}
+.foot .line{gap:26px;flex-wrap:wrap}
+dialog{max-width:none;max-height:none;margin:0;padding:0;width:100%;height:100dvh;border:none;background:#070708;color:var(--ink);overflow:auto}
+dialog::backdrop{background:black}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:safe center}
+.cinema{width:min(96%,calc((100dvh - 184px) * 16 / 9),2200px);min-width:min(94vw,710px)}
+.topbar{padding:1.15em 0;flex:none}
+.topbar h2{font-weight:600;font-size:clamp(18px,1.42vw,28px);letter-spacing:-.015em}
+#dismiss{padding:8px 0 8px 10px}
+#dismiss svg{width:24px;height:24px}
+.film{position:relative;width:100%;background:black}
+#reel{width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 184px);display:block}
+#missing{padding:24px;margin:auto;position:absolute;inset:0;width:fit-content;height:fit-content;background:#111;color:var(--ink)}
+#missing a{text-decoration:underline}
+.control{font-size:14px}
+.control a,.control button{font-weight:570;padding:9px 0}
+#now{color:var(--pale);font-size:13px}
+#jump{background:#111214;color:var(--ink);border:1px solid #37383a;font:inherit;padding:10px 12px;border-radius:0;min-height:40px}
+#jump option{color:var(--ink)}
+.bottom{align-items:center;padding:16px 0 28px;flex-wrap:wrap;gap:16px}
+#forward{color:var(--gold)}
+#proof{background:#f2e9da;color:#141516;--pen:#8e331c}
+#proof.blue{--pen:#1e649b}
+#proof button:hover,#proof .active{color:var(--pen)}
+.contact{width:min(94%,calc((100dvh - 232px)*64/27),1640px);min-width:min(92%,744px)}
+#exitProof{padding:8px 0;font-size:14px}
+#comparisonTitle{font-size:clamp(21px,2.1vw,34px);font-weight:650;letter-spacing:-.035em}
+.contact-head{padding:15px 0;border-bottom:1px solid #959188}
+.tabs{display:flex;gap:14px;align-items:center;padding:12px 0}
+.tabs button{font-weight:510;padding:4px 6px;border-bottom:2px solid transparent}
+.tabs .active{border-color:var(--pen);font-weight:680}
+#magnify{margin-left:auto;font-size:.88rem}
+#magnify[aria-pressed=true]{color:var(--pen)}
+#comparison{position:relative;aspect-ratio:64/27;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;background:#222;--split:50%;--centre:50% 50%}
+#comparison img,#afterCrop{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;object-fit:fill;transform-origin:var(--centre)}
+#comparison.close img{transform:scale(1.82)}
+#afterCrop{clip-path:inset(0 0 0 var(--split))}
+#divider{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:var(--ink);transform:translateX(-1px);box-shadow:1px 0 4px #0009}
+#divider span{position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);display:grid;place-items:center;width:41px;height:41px;background:var(--ink);color:#141415;border-radius:50%;font-size:21px;box-shadow:0 2px 10px #0006}
+#scrub{width:100%;margin:15px 0 4px;accent-color:var(--pen)}
+.ends{padding-bottom:18px;align-items:start}
+.ends button{max-width:48%;line-height:1.34;text-align:left;font-weight:570}
+.ends button:last-child{text-align:right}
+.ends b{display:block;font-size:11px;font-weight:740;letter-spacing:.11em;text-transform:uppercase;color:var(--pen);margin-bottom:4px}
+:disabled{opacity:.32}
+@media(max-width:980px){
+ .intro{padding:35px 0 30px}
+ .main-actions button{font-size:14px;padding:1em .95em;gap:9px}
+ .cover{width:100%}
+ .titles{font-size:9px;letter-spacing:.17em}
+ .card-title{gap:10px}
+ .meta{font-size:11px}
+ .programme{padding-top:44px}
+ .lab .container{gap:3%;padding-block:48px}
+}
+@media(max-width:720px){
+ .container{width:91%}
+ header .container{min-height:58px}
+ .brand{font-size:12px;gap:7px}
+ .brand .badge{width:25px;height:21px}
+ nav{gap:20px}nav .optional{display:none}
+ .intro{flex-direction:column;gap:24px;align-items:center;padding:38px 0 27px}
+ .mast .title{text-align:center}
+ h1{font-size:15vw}
+ .titles{font-size:clamp(8px,2.24vw,12px);letter-spacing:.18em}
+ .main-actions{gap:20px}
+ .edition .section-head h2{font-size:clamp(22px,6.2vw,30px)}
+ .pages{gap:6px}
+ .pages .counter{font-size:11px}
+ .pages button{width:34px;height:34px}
+ .plate-info{gap:9px;margin-top:15px}
+ #thumbs{gap:5px;margin-top:15px}
+ #thumbs button{padding-bottom:4px;border-width:2px}
+ .lab .studio>.view{order:-1}
+ .main-actions button{font-size:14px;gap:10px}
+ .main-actions .play{padding:14px 17px}
+ .main-actions .all small{display:none}
+ .pair,.lab .container{grid-template-columns:1fr;gap:31px}
+ .lab .container{gap:23px}
+ .section-head{padding-bottom:20px}
+ .section-head .meta{font-size:10px;letter-spacing:.075em}
+ .entry p{padding-right:0;margin-top:9px;line-height:1.46}
+ .card-title{font-size:clamp(20px,5.6vw,31px);margin-top:14px}
+ .links{padding:14px 0 6px}
+ .links a,.links button{min-height:38px}
+ .contact{width:94%}.tabs{font-size:14px;gap:10px;flex-wrap:wrap}
+ .tabs button{padding:6px 0}#magnify{font-size:12px}
+ .ends button{font-size:14px}
+ #divider span{width:32px;height:32px;font-size:18px}
+ .programme,#craft{padding-top:43px}
+ .foot .line{gap:18px}.foot{font-size:13px}
+ .bottom{gap:10px}
+ .bottom .line{gap:.55em}
+ #now{display:none}
+ .control{font-size:13px}
+ #jump{max-width:52vw}
+ .topbar{padding-block:10px}
+ .topbar .meta{font-size:0}
+}
+@media(max-width:400px){
+ .tabs{font-size:13px;gap:8px}
+ nav{gap:13px}header .meta{font-size:10px;letter-spacing:.064em}
+ .main-actions button{font-size:13px;gap:7px}
+ .main-actions{gap:17px}
+ .main-actions small{display:none}
+ .section-head .meta{display:none}
+ .card-title{font-size:20px;gap:8px}
+ .links{gap:16px}
+}
+@media(max-height:500px) and (min-aspect-ratio:3/2){
+ .contact{min-width:0;width:min(91vw,calc((100dvh - 182px)*64/27))}
+ #comparisonTitle{font-size:16px}.contact-head,.tabs{padding:3px 0}.tabs,.ends{font-size:12px}
+ .cinema{width:min(94vw,calc((100dvh - 104px) * 16 / 9));min-width:0}
+ .topbar,.bottom{padding:0;min-height:50px;gap:8px;flex-wrap:nowrap}
+ #reel{max-height:none}
+ .topbar h2,.control{font-size:13px}
+ .control .line{gap:.4em}
+ #jump{font-size:12px;min-height:32px;padding:4px;max-width:32vw}
+ #now,.control .optional{display:none}
+}
+.monitor{--range:calc(100dvh - 236px);width:min(93%,1490px);padding:18px 0}
+.monitor button{font-size:14px;font-weight:550;padding:6px 1px}
+.monitor [aria-pressed="true"],#frameNumber{color:var(--gold)}
+.monitor h2{font-size:clamp(22px,2.15vw,40px);letter-spacing:-.032em;line-height:1.14;font-weight:625}
+#whichCamera{border-top:1px solid var(--rule);margin-top:13px;padding-block:8px;gap:8px;flex-wrap:wrap}
+.monitor .line{gap:1.52em}
+#lensTypes{gap:1.05em}
+#lensScreen{position:relative;overflow:hidden;margin:auto;background:black;cursor:crosshair;aspect-ratio:64/27;width:min(100%,var(--range)*64/27)}
+#lensScreen[data-view="both"]{aspect-ratio:32/27;width:min(100%,var(--range)*32/27)}
+#lensScreen[data-view="both"]:after{position:absolute;top:50%;left:0;width:100%;content:"";height:2px;transform:translateY(-1px);background:#080809;pointer-events:none}
+#twins{display:block;width:100%;height:auto;position:absolute;left:0;top:0}
+#lensScreen[data-view="b"] #twins{top:auto;bottom:0}
+#lensFoot{display:grid;grid-template-columns:auto minmax(60px,1fr) 5.6em;gap:20px;align-items:center;padding:17px 0 7px}
+#lensFoot .line{gap:11px}
+#transport{background:var(--ink);color:var(--coal);width:76px;padding:10px 0;border-radius:2px}
+#transport:hover{background:var(--gold)}
+#lensFoot .move{width:29px;display:grid;place-items:center}
+#lensFoot input{width:100%;margin:0;accent-color:var(--gold)}
+#frameNumber{font-variant-numeric:tabular-nums;text-align:right;font-size:14px}
+#camHint{text-align:center;color:var(--pale);font-size:14px;margin-top:9px}
+#lensMissing{position:absolute;inset:0;width:fit-content;height:fit-content;margin:auto;padding:15px;background:#181819}
+@media(max-width:790px){
+ .monitor{--range:calc(100dvh - 298px)}
+ #whichCamera{justify-content:center;row-gap:4px}
+ #whichCamera .line{width:100%;justify-content:space-around;gap:7px}
+ .monitor button{font-size:13px}
+ #camHint{font-size:13px}
+ #lensFoot{gap:9px;grid-template-columns:auto minmax(45px,1fr) 4.9em}
+ #transport{width:54px}
+ #lensFoot .line{gap:3px}
+ #frameNumber{font-size:12px}
+}
+@media(max-height:580px) and (min-aspect-ratio:3/2){
+ .monitor{--range:calc(100dvh - 144px);width:96%;padding:6px 0}
+ .monitor h2{font-size:17px}
+ #whichCamera{flex-wrap:nowrap;gap:1rem;padding:4px 0;margin-top:2px;justify-content:space-between}
+ #whichCamera .line{width:auto;gap:12px}
+ .monitor button{font-size:12px}
+ #lensFoot{padding:6px 0 0}
+ #camHint{display:none}
+}
+#inspect{font-size:13px;font-weight:600;color:var(--gold);padding:8px 0;white-space:nowrap}
+#inspect[hidden]{display:none}
+#inspect:hover{color:var(--ink)}
+.topbar{gap:.55em}
+.topbar>div{flex-shrink:0;gap:1.35em}
+.plate::after{content:"Inspect 8K  ＋";position:absolute;bottom:15px;right:16px;padding:7px 11px;background:#080809db;letter-spacing:.035em;font-size:12px;font-weight:600;color:var(--ink);pointer-events:none}
+#glass[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:100%;align-items:stretch}
+#glass .between{width:100%;padding:0 max(2.4vw,17px);min-height:74px;gap:1em}
+#glass h2{font-size:clamp(17px,1.68vw,28px);letter-spacing:-.023em;font-weight:600}
+#glass button{font-size:14px;font-weight:510;padding:12px 4px;white-space:nowrap}
+#glass button:disabled{opacity:.4;cursor:default;color:var(--pale)}
+#glassState{font-size:12px;letter-spacing:.04em;font-weight:500;color:var(--pale);margin-left:8px}
+#glassStage{position:relative;overflow:hidden;background:black;touch-action:none;user-select:none;cursor:zoom-in;outline-offset:-2px}
+#glassStage:focus-visible{outline:1px solid #f3eee249}
+#glassStage[data-zoomed]{cursor:grab}
+#glassStage[data-zoomed]:active{cursor:grabbing}
+#glassStage img{display:block;position:absolute;top:0;left:0;max-width:none;pointer-events:none;transform-origin:0 0}
+#glass .between:last-child{font-variant-numeric:tabular-nums}
+#details{gap:clamp(14px,2vw,36px)}
+#details button{color:var(--pale);display:flex;align-items:center;gap:.6em}
+#details button::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;border:1px solid currentColor}
+#details button:hover,#details button[aria-pressed=true]{color:var(--ink)}
+#details button[aria-pressed=true]::before{background:var(--gold);border-color:var(--gold)}
+#watchShot{color:var(--gold)}
+#watchShot[hidden]{display:none}
+#glassLevel{display:inline-block;width:4.4em;text-align:center;font-size:14px;font-weight:510}
+#glass .line .glassStep{padding:0;font-size:22px;font-weight:380;border:1px solid #676766;border-radius:50%;width:35px;height:35px;display:grid;place-content:center}
+#glass .line .glassStep:hover:enabled{color:var(--coal);background:var(--ink)}
+#glassZoom{gap:1em}
+#glassZoom>div{gap:2px}
+@media(max-width:850px){
+ #glass .between{min-height:58px}
+ #glass button,#glassLevel{font-size:13px}
+ #glass .between:last-child{gap:3px;flex-direction:column;padding-block:6px 12px}
+ #glassState{display:none}
+ #glassZoom{width:min(330px,95%);justify-content:space-between}
+ #details{gap:1em}
+ #details button{font-size:12px}
+ #details button::before{display:none}
+ #glass .line .glassStep{width:38px;height:38px}
+}
+@media(max-width:540px){
+ #glass h2{font-size:16px}
+ #glass .between{gap:4px;padding-inline:12px}
+ #glass .line{gap:9px}
+ #glass button{font-size:12px}
+ #glass #details{gap:7px}
+ #glass #details button{font-size:11px;padding-inline:2px}
+ #glass #watchShot svg{display:none}
+ #inspect{font-size:12px}
+ #inspect span{display:none}
+ .topbar>div{gap:4px}
+ .topbar h2{font-size:14px}
+ .plate::after{bottom:6px;right:6px;font-size:10px;padding:4px 7px}
+}
+@media(max-height:525px) and (min-aspect-ratio:3/2){
+ #glass .between{min-height:43px}
+ #glass .between:last-child{flex-direction:row;padding-block:4px}
+ #glassZoom{width:auto;gap:9px}
+ #glass button{padding-block:8px}
+ #glass .line .glassStep{width:31px;height:31px}
+ #details{gap:6px}
+ #details button{font-size:11px;padding-inline:2px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.window img{transition:none}}
+</style>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="logo" viewBox="0 0 40 32"><path d="M0 26 13 2H20L7 26ZM10 26 23 2H30L17 26ZM20 26 33 2H40L27 26ZM0 30H37V31H0Z"/></symbol>
+<symbol id="tri" viewBox="0 0 20 20"><path d="M4 2 18 10 4 18Z"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M4 4 20 20M4 20 20 4"/></symbol>
+<symbol id="dl" viewBox="0 0 20 20"><path d="M10 2V14M5 9 10 14 15 9M2 18H18"/></symbol>
+<symbol id="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4H16V15"/></symbol>
+<symbol id="playlist" viewBox="0 0 24 20"><path d="M1 3H17M1 9H12M1 15H9"/><path fill="currentColor" stroke="none" d="M14 8 23 13 14 18Z"/></symbol>
+</svg>
+<header>
+<div class="container between">
+<a class="brand line" href="#launch"><svg class="badge"><use href="#logo"/></svg>INERTIA</a>
+<nav class="meta" aria-label="Programme"><a class="optional" href="#films">Showcases</a><a href="#craft">Breakdowns</a><a href="#photographs" class="optional">Prints</a><a class="line" href="INERTIA.html">Explore<svg><use href="#arrow"/></svg></a></nav>
+</div>
+</header>
+<main>
+<section id="launch" class="mast" aria-labelledby="title">
+<div class="intro container"><div class="title"><h1 id="title">INERTIA</h1><div class="titles">TANGENT <b>/</b> THE BRAKING DISTANCE</div></div>
+<div class="main-actions">
+<button class="play" data-play="0" id="launchPlay"><svg><use href="#tri"/></svg>Play film <small>01:00</small></button>
+<button class="all" id="playAll"><svg><use href="#playlist"/></svg>Play all <small>06:08</small></button>
+</div></div>
+<button class="cover" data-play="0" tabindex="-1" aria-label="Play INERTIA"><img src="Inertia-Crossing.jpg" alt="A red Mercedes races upside down above a blue Bugatti. Their engines hang in the sunset between two roads."></button>
+</section>
+<section id="films" class="programme container">
+<div class="section-head between"><h2>Showcases</h2><span class="meta">Two cars &nbsp; / &nbsp; Two films</span></div>
+<div id="trailers" class="pair"></div>
+</section>
+<section id="craft" class="programme container">
+<div class="section-head between"><h2>VFX breakdowns</h2><span class="meta">Inside the workshop</span></div>
+<div id="process" class="pair"></div>
+</section>
+<section class="lab">
+<div class="container study">
+<button class="view" id="lensPhoto" aria-label="See both cameras"><span class="window"><img src="Inertia-Poppy.jpg" loading="lazy" alt="Two blooms caught on the Bugatti radiator thermometer"><span class="round"><svg><use href="#tri"/></svg></span></span></button>
+<div><span class="meta">Camera study &nbsp; / &nbsp; Interactive</span><h2>Two cameras, one instant</h2>
+<p>Find the moment a poppy catches on the thermometer. Watch the bend from above and beside the grille at the same time, then switch to the surf or the crossing.</p>
+<button id="seeCameras" class="line text-link">Compare cameras <svg><use href="#arrow"/></svg></button></div>
+</div>
+<div class="container studio">
+<div><span class="meta">Alternate cut &nbsp; / &nbsp; 01:00</span><h2>In the studio</h2>
+<p>Two cars, a black floor and one shaft of light. See the silver finish on No. 17 and the two engines side by side.</p>
+<div class="line links"><button class="line text-link" data-play="5" id="studioPlay"><svg><use href="#tri"/></svg>Play studio cut</button><a href="Inertia-Studio.mp4" download>Download MP4 <svg><use href="#dl"/></svg></a></div></div>
+<button class="view" data-play="5" aria-label="Watch the studio cut"><span class="window"><img src="Inertia-Release.jpg" loading="lazy" alt="The two cars facing each other with their engines suspended in the studio."><span class="round"><svg><use href="#tri"/></svg></span></span></button>
+</div>
+<div class="container">
+<a href="INERTIA.html"><img src="Inertia-Grid.jpg" loading="lazy" alt="Both cars assembled in the studio"></a>
+<div><span class="meta">Interactive edition</span><h2>Stop the clock.</h2>
+<p>Watch the original cuts with just the sound of the machines. Switch to X-ray in mid-flight, move the camera around a suspended engine or inspect a single fastener in an 8K print.</p>
+<a class="line text-link" href="INERTIA.html">Explore both cars <svg><use href="#arrow"/></svg></a></div>
+</div>
+</section>
+<section id="photographs" class="programme container edition" aria-labelledby="print-title">
+<div class="section-head between"><h2 id="print-title">Photographs</h2><div class="pages"><button id="previousPrint" aria-label="Previous photograph"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5L4 12L11 19"/></svg></button><span class="counter" id="position"></span><button id="nextPrint" aria-label="Next photograph"><svg viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></div></div>
+<a class="plate" id="full" target="_blank" rel="noopener" aria-label="Inspect the 8K photograph"><img id="photograph" loading="lazy" alt=""></a>
+<div class="plate-info between"><div aria-live="polite" aria-atomic="true"><h3 id="caption"></h3><p id="description"></p></div>
+<div class="links line"><a id="plateDownload" download>8K print <svg><use href="#dl"/></svg></a><a id="sceneDownload" download>Blender scene <svg><use href="#dl"/></svg></a></div></div>
+<div id="thumbs" role="group" aria-label="Photograph selection"></div>
+</section>
+</main>
+<footer class="container between foot"><span>INERTIA &nbsp; / &nbsp; 24 frames per second</span><div class="line"><a href="Inertia.mp4" download>Main film ↓</a><a href="Inertia-Source.zip" download>Source code ↓</a><a href="Credits.txt">Credits</a></div></footer>
+<dialog id="theater" aria-labelledby="playing">
+<div class="cinema">
+<div class="topbar between"><h2 id="playing"></h2><div class="line"><button id="inspect" hidden aria-keyshortcuts="Z">8K<span> print</span> ＋</button><button id="dismiss" class="line meta" aria-label="Close player">Close<svg><use href="#exit"/></svg></button></div></div>
+<div class="film"><video id="reel" preload="metadata" controls playsinline></video><div id="missing" hidden>Extract the full edition or <a id="direct">open this MP4</a>.</div></div>
+<div class="control between bottom">
+<div class="line"><label for="jump" id="now">Chapter</label><select id="jump" aria-label="Jump to chapter"></select></div>
+<div class="line"><a id="save" class="line" download><span class="optional">MP4</span><svg aria-label="Download MP4"><use href="#dl"/></svg></a><button id="forward" class="line">Next film <svg><use href="#arrow"/></svg></button></div>
+</div>
+</div>
+</dialog>
+<dialog id="proof" aria-labelledby="comparisonTitle">
+<div class="contact">
+<div class="between contact-head"><h2 id="comparisonTitle"></h2><button id="exitProof" class="line" aria-label="Close comparison">Close<svg><use href="#exit"/></svg></button></div>
+<div class="tabs"><div class="line" role="group" aria-label="Select a pair of takes" id="versions"></div><button id="magnify" aria-pressed="false">Detail +</button></div>
+<div id="comparison"><img id="earlier" alt=""><div id="afterCrop"><img id="later" alt=""></div><div id="divider" aria-hidden="true"><span>↔</span></div></div>
+<input type="range" id="scrub" min="0" max="1000" value="500" aria-label="Reveal the earlier take">
+<div class="between ends"><button id="aEnd"><b></b><span></span></button><button id="bEnd"><b></b><span></span></button></div>
+</div>
+</dialog>
+<dialog id="lenses" aria-labelledby="lensTitle">
+<div class="monitor">
+<div class="between"><h2 id="lensTitle">Two cameras, one instant</h2><button id="closeLens" class="line" aria-label="Close camera study">Close <svg><use href="#exit"/></svg></button></div>
+<div class="between" id="whichCamera">
+<div class="line" role="group" aria-label="Select a shot" id="cameraChoices"><button>The fork</button><button>High water</button><button>The crossing</button></div>
+<div class="line" role="group" aria-label="Select a camera" id="lensTypes"><button>Wide</button><button>Close-up</button><button>Both</button></div>
+</div>
+<div id="lensScreen" data-view="both"><video id="twins" playsinline loop muted preload="none"></video><p hidden id="lensMissing">Open the full edition to see this study.</p></div>
+<div id="lensFoot">
+<div class="line">
+<button class="move" id="backFrame" aria-label="Previous frame"><svg viewBox="0 0 20 20"><path d="M3 3V17M17 3 6 10 17 17Z"/></svg></button>
+<button id="transport">Play</button>
+<button class="move" id="nextFrame" aria-label="Next frame"><svg viewBox="0 0 20 20"><path d="M17 3V17M3 3 14 10 3 17Z"/></svg></button>
+</div>
+<input type="range" id="frameSeek" aria-label="Camera frame" min="0" max="95" value="0" step="1"><output id="frameNumber" for="frameSeek"></output>
+</div>
+<p id="camHint"></p>
+</div>
+</dialog>
+<dialog id="glass" aria-labelledby="glassTitle">
+<div class="between"><div class="line"><h2 id="glassTitle"></h2><span id="glassState" aria-live="polite"></span></div>
+<div class="line"><button id="watchShot" class="line">Watch shot <svg><use href="#tri"/></svg></button><button id="glassExit" class="line"><span>Close</span><svg><use href="#exit"/></svg></button></div></div>
+<div id="glassStage" tabindex="0" role="group" aria-label="Photograph. Scroll or pinch to zoom. Drag or press the arrow keys to move. Press 0 to fit and 1 for actual pixels."></div>
+<div class="between">
+<div id="details" class="line" role="group" aria-label="Inspect a detail"></div>
+<div id="glassZoom" class="line">
+<button id="glassFit" title="Fit the whole print (0)">Fit</button>
+<button id="actual" title="One image pixel per display pixel (1)">1∶1</button>
+<div class="line"><button id="glassMinus" class="glassStep" aria-label="Zoom out">−</button><output id="glassLevel" aria-label="Print size"></output><button id="glassPlus" class="glassStep" aria-label="Zoom in">+</button></div>
+</div>
+</div>
+</dialog>
+<script src="reels.js"></script>
+<script src="takes.js"></script>
+<script src="premiere.js"></script>
+<script src="cameras.js"></script>
+<script src="glass.js"></script>
+</body>
+</html>

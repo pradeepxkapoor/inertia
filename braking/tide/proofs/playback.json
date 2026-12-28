@@ -1,0 +1,27 @@
+{
+  "samples": 424,
+  "worst": {
+    "route_m": 9.850396659017402e-05,
+    "bearing_m": 1.7852497928031012e-05,
+    "rim_relative": 0.0,
+    "steering_matrix": 6.785095054463712e-05,
+    "camera_m": 9.892474724934056e-05,
+    "spray_m": 0.00010299981968842076,
+    "wake_m": 0.00010299981968842076
+  },
+  "contact_m": [
+    -0.0059899091720581055,
+    -0.005927681922912598
+  ],
+  "travel_m": 146.048172229286,
+  "minimum_advance_m": 0.026004551990652658,
+  "textures": [
+    "industrial_sunset_puresky_2k.hdr",
+    "No. 17 • ivory disc"
+  ],
+  "camera": "The pursuit",
+  "insert": [
+    168,
+    263
+  ]
+}

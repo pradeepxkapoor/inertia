@@ -1,0 +1,101 @@
+INERTIA
+Two studies in motion
+
+Start with Premiere.html. INERTIA is the main film. It runs one
+minute. Two individual showcases, two visual effects breakdowns
+and an alternate studio cut follow it.
+
+Open INERTIA.html for the original films, their X-ray views and
+the interactive camera and print studies.
+
+01      TANGENT
+        Bugatti Type 35B     /     No. 8
+
+02      THE BRAKING DISTANCE
+        Mercedes-Benz 300 SLR     /     No. 17
+
+In the main film, No. 8 races straight ahead as its engine takes a
+flower-lined bend. No. 17 slides across a flooded sandbar. A wave
+lifts behind the red car as the bonnet flies off. On the road
+between them, a brass washer briefly has the sky to itself.
+
+In the original studies, the Bugatti turns and the engine carries
+on. The Mercedes wears silver. A blade rises behind its cockpit.
+The car stops, but the washer keeps moving.
+
+The events, race numbers and settings are fictional. The two cars
+are detailed artistic models. Interior dimensions, clearances and
+mechanical timings include approximations. The release and flight
+of individual parts are choreographed.
+
+PRODUCTION
+
+Built with Codex. Two parallel modelling and animation units built
+the cars and their settings. The director's unit brought the cars
+onto one soundstage and two facing roads and handled the camera,
+lighting, edit, grade, sound and interactive edition.
+
+The vehicles and mechanisms are built in Python and Blender.
+Cycles renders the principal photography using animated cameras,
+depth of field and optical motion blur. Each camera study covers
+81 separately rendered positions around a single instant.
+
+The breakdowns show early development renders, two new mechanical
+studies and registered passes drawn directly from the models.
+The illuminated paths trace the centres of moving mesh groups
+through the lens of the current frame.
+
+The simulated X-rays use the same models, shutter poses and camera
+paths as the films. Press X to see the mechanism from the current
+view. A software renderer counts surfaces along each ray and weights
+materials, depth and assemblies for legibility. These exposures
+are artistic interpretations of the geometry.
+
+All ten films play at 24 frames per second. The viewing copies are
+1920 × 1080. The 24-second films and their X-ray versions also have
+2560 × 1080 copies without the black bars.
+
+The two original cuts and their X-ray views use mechanical sound
+alone. The six films in Premiere have instrumental scores.
+The breakdowns reprise the main theme in the final sequence. Sound generated the scores and effects. Python
+synthesis and editing added exhaust pulses, air, metal contacts and
+reflections. The engine sounds are interpretations.
+
+An independent production. Vehicle names, designs and badges
+identify the models. No endorsement is implied.
+
+MATERIALS
+
+Poly Haven  /  CC0
+https://polyhaven.com/license
+
+Rolling Hills     Dimitrios Savva and Jarod Guest
+https://polyhaven.com/a/rolling_hills
+
+Rock Face         Greg Zaal and Dario Barresi
+https://polyhaven.com/a/rock_face
+
+Asphalt Track     Dimitrios Savva
+https://polyhaven.com/a/asphalt_track
+
+Asphalt 01        Charlotte Baglioni and Dario Barresi
+https://polyhaven.com/a/asphalt_01
+
+The Sky Is On Fire     Greg Zaal and Rico Cilliers
+https://polyhaven.com/a/the_sky_is_on_fire
+
+Industrial Sunset Pure Sky     Jarod Guest and Sergej Majboroda
+https://polyhaven.com/a/industrial_sunset_puresky
+
+Cliff Side     James Ray Cock, Jenelle van Heerden and Dario Barresi
+https://polyhaven.com/a/cliff_side
+
+Seaside Rock     Dimitrios Savva
+https://polyhaven.com/a/seaside_rock
+
+Coast Land Rocks 01     Rob Tuytel and Rico Cilliers
+https://polyhaven.com/a/coast_land_rocks_01
+
+The offline viewer uses Archivo by The Archivo Project Authors.
+SIL Open Font License 1.1, included in type/OFL.txt.
+https://github.com/Omnibus-Type/Archivo

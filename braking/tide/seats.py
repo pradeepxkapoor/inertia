@@ -1,0 +1,23 @@
+"""Flight corrections in millimetres, checked against five midair poses."""
+OFFSETS={
+    'Front right / torsion tube':(-137, 15, -198),
+    'Front left / torsion tube':(0, 0, -74),
+    'Front / drive yoke':(-21, 4, -1),
+    'Front / drive yoke.001':(-85, 69, 25),
+    'Upper crankcase 1':(1, -158, 76),
+    'Upper crankcase 2':(19, -36, -104),
+    'Desmodromic shaft.001':(-61, 93, -8),
+    'Desmodromic shaft':(8, -58, -46),
+    'Raised wing carrier.001':(-3, -3, 21),
+    'Raised wing carrier':(-76, 126, 95),
+    'Individual exhaust header.007':(51, -83, 55),
+    'Dzus outrigger.001':(-12, 18, -1),
+    'Poppet intake 7':(0, 74, 0),
+    'Breather':(-110, 23, -6),
+    'High tension lead.014':(-24, 36, -3),
+    'High tension lead.008':(59, -33, 30),
+    'High tension lead.011':(72, -15, 4),
+    'High tension lead.005':(-9, -42, 2),
+    'High tension lead':(-2, -14, 41),
+    'Positive drive gear.003':(12, -18, 1),
+}
