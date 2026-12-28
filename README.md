@@ -40,7 +40,7 @@ With Python 3.12 and Blender 5.3 installed, open a terminal in this folder. Put 
 python production.py braking look 410 --cpu --threads 6 --width 960 --spp 6
 ```
 
-Open **work/braking/look/0410.png**. The script builds the silver car, moves its parts and renders one frame. This preview uses the files in the repository, runs on a CPU and needs no additional Python packages. The progress report counts against all 576 frames in the scene even when you ask for just one.
+Open **work/braking/look/0410.png**. The script builds the silver car, moves its parts and renders one frame. This preview uses the files in the repository, runs on a CPU and needs no additional Python packages. When it finishes, the last lines show **1 of 1 frame** and the picture's location.
 
 Try replacing `410` with `90 210 410` to see three moments in the same build. To change the timing, start with [the shot script](braking/src/shots.py). To see how the wheels stay centred, open [the wheel builder](braking/src/rolling.py).
 

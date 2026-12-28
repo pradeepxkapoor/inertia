@@ -28,6 +28,21 @@ presets={
     'print':(7680,288,16,.006,40),
     'arc':(2560,96,16,.012,16),
     'look':(1920,24,8,.024,8)}
+def selected_frames(tokens,total):
+    """Read frame numbers and end-exclusive slices using the renderer's rules."""
+    selected=[]
+    for token in tokens:
+        if ':' in token:
+            fields=[int(n) if n else None for n in token.split(':')]
+            if len(fields)>3:
+                raise ValueError(f'Use FROM:TO:STEP for a slice, got {token}')
+            selected.extend(range(*slice(*fields).indices(total)))
+        else:
+            selected.append(int(token))
+    if not selected or not all(0<=n<total for n in selected):
+        raise ValueError(f'Select at least one frame between 0 and {total-1}.')
+    return selected
+
 def report(dest,total,expected=None):
     times=dest/'timings.jsonl'
     data=[]
@@ -38,7 +53,10 @@ def report(dest,total,expected=None):
             print(dest.name,'Latest',data[-1],'median',round(median(s),2),'s')
     imgs=[p for p in dest.glob('[0-9][0-9][0-9][0-9].png') if expected is None or int(p.stem) in expected]
     if expected is not None:total=len(expected)
-    print(len(imgs),'of',total,'frames,',round(sum(f.stat().st_size for f in imgs)/1e9,2),'GB')
+    size=sum(f.stat().st_size for f in imgs)
+    amount=f'{size/1e6:.2f} MB' if size<1e9 else f'{size/1e9:.2f} GB'
+    print(len(imgs),'of',total,'frames,' if total!=1 else 'frame,',amount)
+    if len(imgs)==1:print('Image',imgs[0])
     if imgs and data and total>len(imgs): print('ETA at this pace',datetime.timedelta(seconds=round((total-len(imgs))*median(s))))
     disk=next(p for p in (dest,*dest.parents) if p.is_dir())
     print('Space available',round(shutil.disk_usage(disk).free/1e9,2),'GB')
@@ -78,7 +96,11 @@ def main():
     dest=(args.output or (negative.parent if task=='bake' else directory)).resolve()
     if task=='status':
         if dest.name.lower()=='arc':total=info['turns']
-        report(dest,total,info['prints'] if dest.name.lower()=='print' else None)
+        expected=info['prints'] if dest.name.lower()=='print' else None
+        if args.frames:
+            try:expected=set(selected_frames(args.frames,total))
+            except ValueError as e:parser.error(str(e))
+        report(dest,total,expected)
         return
     if task=='inspect':
         if not negative.is_file():raise FileNotFoundError(negative)
@@ -138,16 +160,10 @@ def main():
         elif task=='print':frames=[str(i) for i in info['prints']]
         elif task=='look':frames=[str(info['hero'])]
     rolls=[frames]
-    if args.batch and task in ('roll','hd','arc'):
+    try:queue=selected_frames(frames,total) if frames else list(range(total))
+    except ValueError as e:parser.error(str(e))
+    if args.batch is not None and task in ('roll','hd','arc'):
         if args.batch<1:parser.error('Batch size must be positive')
-        queue=[]
-        for token in (frames or [f'0:{total}']):
-            if ':' in token:
-                bounds=[int(t) if t else None for t in token.split(':')]
-                queue.extend(range(*slice(*bounds).indices(total)))
-            else:
-                queue.append(int(token))
-        if not queue or not all(0<=n<total for n in queue):parser.error('Frame outside this film')
         rolls=[list(map(str,queue[i:i+args.batch])) for i in range(0,len(queue),args.batch)]
     logs=ROOT/'work'/args.film/'logs'
     logs.mkdir(parents=True,exist_ok=True)
@@ -174,13 +190,5 @@ def main():
             if result:raise SystemExit(f'Blender stopped ({result}). Inspect {log}')
             print('Finished batch in',round(time.monotonic()-start,2),'seconds',flush=True)
     if task!='bake':
-        expected=None
-        if task=='print':
-            expected=set()
-            for token in rolls[0]:
-                if ':' in token:
-                    bounds=[int(t) if t else None for t in token.split(':')]
-                    expected.update(range(*slice(*bounds).indices(total)))
-                else:expected.add(int(token))
-        report(dest,total,expected)
+        report(dest,total,set(queue))
 if __name__=='__main__':main()

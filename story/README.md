@@ -23,6 +23,8 @@ The last command uses only the Python standard library. It bundles the JPEGs and
 
 For a PDF with selectable type, add `--pdf work/Inertia-Notebook.pdf` to the JPEG command. This prints the original page layout, so small type and the diagrams stay sharp.
 
+Run `python story/check.py` with Pillow installed to check the page numbers, proportions, descriptions and embedded pictures. Add `--browser` for an offline test of both readers at phone and desktop sizes with Playwright. Use `--channel chrome` to select a local copy of Chrome.
+
 The short silent preview at the top of the project uses five excerpts from the main film. To remake it, install the packages in the project requirements and run `python story/preview.py --movie deliverables/Inertia.mp4` with a local copy of the 1080p film. It preserves all 24 pictures per second. Readers who prefer reduced motion get a still of the crossing.
 
 ## Where the details came from

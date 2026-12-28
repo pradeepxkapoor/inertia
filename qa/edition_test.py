@@ -48,7 +48,7 @@ def test(scratch):
             print('Testing',*args,flush=True)
             p=subprocess.run(args,cwd=source,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace')
             if p.returncode!=0:print(p.stdout[-3200:]);p.check_returncode()
-        for step in ['show/archive.py','show/contact.py','show/names.py']:
+        for step in ['story/check.py','show/archive.py','show/contact.py','show/names.py']:
             run(py,step)
         run(py,'show/keyart.py','--cards')
         for f in ['braking','tangent']:
